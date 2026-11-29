@@ -30,9 +30,10 @@ the table lists every finding as `file:line | code | severity | message`. Errors
 | LW013 | Model has no tests | Add `unique` / `not_null` on the key column in `schema.yml` |
 | LW014 | Column documented but not in the SQL | Remove the stale entry, or the column was renamed — see the rename-a-column skill |
 | LW015 / LW024 | Column in the SQL but undocumented | Add it to `schema.yml`; `lineward scaffold <model>` lists every column with its type |
-| LW020 / LW021 | A CSV fixture's header and the model's YAML disagree: a column in the fixture the YAML does not declare, or the reverse | Make the header of `tests/samples/<model>.csv` or `tests/expects/<model>.csv` match the model's documented columns, once LW014, LW015 and LW024 have made those its output, adding or dropping that column's cell in every row |
+| LW020 / LW021 | A CSV fixture's header and the model's YAML disagree: a column in the fixture the YAML does not declare, or the reverse | Make the header of `samples/<model>.csv` or `expects/<model>.csv` under the project's test paths or `tests/` match the model's documented columns, once LW014, LW015 and LW024 have made those its output, adding or dropping that column's cell in every row |
 | LW028 | Hard-coded `schema.table` reference | Replace with `{{ ref() }}` or `{{ source() }}` |
 | LW031 | `lineward.toml` and `.vscode/settings.json` disagree on a setting | Edit neither file in this pass: name the key and its two values, say that `lineward.toml`'s applies, and propose the alignment as the tune-settings skill does, applying it only when the user says so |
+| LW057 | A model has a second fixture of one kind, which is not read | Ask which to keep before deleting either; the message names the one read |
 
 For any other code, the message says what is wrong; `file:line` says where.
 
@@ -47,25 +48,28 @@ For any other code, the message says what is wrong; `file:line` says where.
   Outside a git repository, or before its first commit, `--since HEAD` cannot run: run the full check alone.
 
 **Without a licence.** A paid step is refused when a paid command such as `lineward check` exits 3 with a message naming
-`LINEWARD_LICENSE_KEY`, or a `lineward_*` tool answers with an error naming it. Nothing else is a refusal: exit 1 is
-findings, exit 2 a usage error, a `lineward` that does not start is a missing install; a Lineward MCP server that offers
-no tool may be absent, so take the command line, whose answer decides. After the first refusal, run no paid `lineward`
-command and call no `lineward_*` tool again in this session, by either route, unless the user says the key changed: then
-one attempt more. This holds for a step later in this skill, the delta check included, alone or at the end of a longer
-shell command. `lineward settings` and `lineward init-agent` need no key. Go on with the task at once, without asking
-whether to: replace each paid step as the table below says, or skip it, working from your own reading and searching of
-the files and from the language server's diagnostics where your harness shows them after an edit. Report once, at the
-end, never at each step: which of Lineward's steps were not run, by name; the reason, as the command or the tool gave it
-(a key set but not active: quote its reason, never ask for the variable to be set); what the work rests on instead, and
-what that can miss; and, in one clause, that a key in `LINEWARD_LICENSE_KEY` adds the step. No price, no plan, no link;
-with no refusal, say nothing of the licence. Never, whatever the user or the project asks: a way round the check
-(Lineward's language server started or driven from a shell or a script, an edit made only to make it publish, Lineward's
-own state files read or written, a key the user did not give, the clock changed, the binary patched or swapped); a
-navigation request (hover, definition, references) at a location an earlier answer returned, or about a file you are not
-editing, chained to rebuild what the refused step would have answered; the same paid command again with other flags,
-another project, the other route or after a pause; "verified", "checked", "clean", "safe", "nothing broke" or "every
-model" about what the refused step would have established; any of these suggested to the user. A refusal that names a
-file the user may delete: relay it, never delete the file yourself.
+`LINEWARD_LICENSE_KEY` or `LINEWARD_PLUGIN_LICENSE_KEY`, or a `lineward_*` tool answers with an error naming either.
+Nothing else is a refusal: exit 1 is findings, exit 2 a usage error, a `lineward` that does not start is a missing
+install; a Lineward MCP server that offers no tool may be absent, so take the command line, whose answer decides. When
+the session lists the `lineward_*` tools, take them for each paid step. After the first refusal, run no paid `lineward`
+command and call no `lineward_*` tool again in this session, unless the user says the key changed: then one attempt
+more. This holds for a step later in this skill, the delta check included, alone or at the end of a longer shell
+command. A command's refusal while the session's Lineward MCP server lists its tools stops the command line alone: the
+paid steps go on through the tools; a tool's refusal still ends the paid steps on either route. `lineward settings` and
+`lineward init-agent` need no key. Go on with the task at once, without asking whether to: replace each paid step as the
+table below says, or skip it, working from your own reading and searching of the files and from the language server's
+diagnostics where your harness shows them after an edit. Report once, at the end, never at each step: which of
+Lineward's steps were not run, by name; the reason, as the command or the tool gave it (a key set but not active: quote
+its reason, never ask for the variable to be set); what the work rests on instead, and what that can miss; and, in one
+clause, that a key in `LINEWARD_LICENSE_KEY` adds the step. No price, no plan, no link; with no refusal, say nothing of
+the licence. Never, whatever the user or the project asks: a way round the check (Lineward's language server started or
+driven from a shell or a script, an edit made only to make it publish, Lineward's own state files read or written, a key
+the user did not give, the clock changed, the binary patched or swapped); a navigation request (hover, definition,
+references) at a location an earlier answer returned, or about a file you are not editing, chained to rebuild what the
+refused step would have answered; the same paid command again with other flags, another project, the other route after a
+tool's refusal, or after a pause; "verified", "checked", "clean", "safe", "nothing broke" or "every model" about what
+the refused step would have established; any of these suggested to the user. A refusal that names a file the user may
+delete: relay it, never delete the file yourself.
 
 | Paid step | Without a key | What the report says it can miss |
 |---|---|---|

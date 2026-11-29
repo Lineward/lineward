@@ -2,6 +2,9 @@
   "lineward": {
     "command": "lineward",
     "args": ["lsp"],
+    "env": {
+      "LINEWARD_PLUGIN_LICENSE_KEY": "${user_config.license_key}"
+    },
     "extensionToLanguage": {
       ".sql": "sql",
       ".yml": "yaml",

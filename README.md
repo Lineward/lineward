@@ -50,10 +50,13 @@ another agent that reads that format loads them from there. With no plugin at al
 
 The language server and every diagnostic it reports are free in attended use. A key in `LINEWARD_LICENSE_KEY` unlocks
 the MCP tools and the CLI commands but `init-agent` and `settings`, and any unattended use: CI, hooks, background
-agents. Without a key, the skills keep working in a session with a person in it, on the language server's diagnostics
-and the agent's own reading of the files, and say which of Lineward's checks they could not run. A session with no
-person in it, a pipeline or a background agent included, is unattended use and needs a key, the language server's
-diagnostics included. Plans: <https://lineward.dev/pricing>.
+agents. In Claude Code the key can also be given in the plugin's own `license_key` setting, which licenses the plugin's
+two servers, the MCP tools and the language server; the `lineward` commands an agent or a hook runs in a shell read
+`LINEWARD_LICENSE_KEY` alone ([`docs/claude-code.md`](docs/claude-code.md#licence-key)). Without a key, the skills keep
+working in a session with a person in it, on the language server's diagnostics and the agent's own reading of the files,
+and say which of Lineward's checks they could not run. A session with no person in it, a pipeline or a background agent
+included, is unattended use and needs a key, the language server's diagnostics included. Plans:
+<https://lineward.dev/pricing>.
 
 ## Documentation
 
@@ -67,6 +70,15 @@ The website holds the documentation; this repository links it.
 - [Command line](https://lineward.dev/cli)
 - [Diagnostics](https://lineward.dev/diagnostics)
 - [Security and privacy](https://lineward.dev/security)
+- [Socket's analysis of the extension's Open VSX package](https://socket.dev/openvsx/package/lineward.lineward-for-dbt):
+  a third-party reading that Lineward neither commissions nor controls, and not an audit
+- [ReversingLabs Spectra Assure Community's analysis of its VS Code Marketplace package](https://secure.software/vscode/packages/lineward/lineward-for-dbt):
+  a third-party reading too, on the same terms
+- [![Line coverage: 96 %][coverage-badge]][coverage] The share of the analysis engine's lines that its own test suite
+  runs, measured again whenever the engine changes: Lineward's own figure, not a third party's
+
+[coverage-badge]: https://img.shields.io/badge/line%20coverage-96%25-brightgreen
+[coverage]: https://lineward.dev/security
 
 ## Report a problem
 

@@ -3,7 +3,9 @@
     "lineward": {
       "command": "lineward",
       "args": ["mcp", "--stdio"],
-      "env_vars": ["LINEWARD_LICENSE_KEY"]
+      "env": {
+        "LINEWARD_PLUGIN_LICENSE_KEY": "${user_config.license_key}"
+      }
     }
   }
 }

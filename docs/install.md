@@ -16,7 +16,7 @@ key; [`verify.md`](verify.md) checks the signature, the SBOMs and which workflow
 | macOS arm64 (Apple silicon) | `lineward-darwin-arm64.tar.gz` |
 
 ```bash
-VERSION=0.1.1
+VERSION=0.1.2
 curl -LO https://github.com/Lineward/lineward/releases/download/v$VERSION/lineward-linux-x64.tar.gz
 curl -LO https://github.com/Lineward/lineward/releases/download/v$VERSION/SHA256SUMS
 sha256sum --check --ignore-missing SHA256SUMS
@@ -40,6 +40,13 @@ start-up. Set it in your shell profile, in the harness's MCP `env` block, or in 
 Never commit it. A server already running keeps the key it started with: after changing the key, restart the agent
 that started the server. The VS Code extension is the exception: it passes the key entered with
 `Lineward: Enter License Key`, and none when none was entered, whatever the shell exports.
+
+When `LINEWARD_LICENSE_KEY` holds no key, a process reads `LINEWARD_PLUGIN_LICENSE_KEY`, which the Claude Code plugin
+fills from its `license_key` option ([claude-code.md § Licence key](claude-code.md#licence-key)); a key in
+`LINEWARD_LICENSE_KEY` wins. In either variable, an empty value, blanks, or a reference the harness did not substitute
+(`${…}` as written) is no key: the free tier, never a refused key. The option reaches the plugin's two servers alone,
+never a shell: a command an agent or a hook runs there reads the key the shell exports. A refusal names the variable
+that held the key, or `LINEWARD_LICENSE_KEY` when none did.
 
 ## Check
 

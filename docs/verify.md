@@ -74,5 +74,13 @@ Offline, `trusted_root.json` is what you trust for steps 1 to 3, beside the rele
 transparency log, which recorded each signature, at release time. With a network, the same commands without
 `--trusted-root` check the bundles against Sigstore's current root, which cosign fetches itself.
 
+## GitHub's own record
+
+A release published after 2026-11-28 is immutable on GitHub: its files and its tag cannot be changed once it is
+published, and GitHub keeps a signed record of the tag, the commit and each file. With a network and the GitHub CLI,
+`gh release verify v<version> --repo Lineward/lineward` checks that record, and
+`gh release verify-asset v<version> <file> --repo Lineward/lineward` checks a file you downloaded against it. It shows
+that the file is the one published, not who built it: steps 1 to 3 do that, offline.
+
 If the release key ever changes, the new key is announced in that release's notes and on the website, and the old one
 stays in `keys/` for the releases it signed.

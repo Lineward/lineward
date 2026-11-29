@@ -15,13 +15,13 @@ Codex reads the pack's Codex manifests, `.agents/plugins/marketplace.json` and
 `plugins/lineward/.codex-plugin/plugin.json`, which load the plugin directory Claude Code loads, and uses two of its
 three parts:
 
-1. **MCP server** (`.mcp.json`) — `lineward mcp --stdio`, started in the directory Codex runs in, so start Codex at the
-   root of the dbt™ project you work on (with several beneath the directory, the server serves the closest alone and
-   names the others): Codex expands no `${…}` variable in a server's command line, so the plugin names no project
-   path. Paid: export `LINEWARD_LICENSE_KEY` in the shell before starting Codex, or the server offers no tool: it
-   answers every tool method, the tool list included, with an error naming that variable, and its instructions name
-   it. Codex hands a stdio server only the variables its `env_vars` names; the plugin's names this one. How the server
-   reads the key: [install.md § Licence key](install.md#licence-key).
+1. **MCP server** (`.codex-plugin/mcp.json`, Codex's own server file) — `lineward mcp --stdio`, started in the directory
+   Codex runs in, so start Codex at the root of the dbt™ project you work on (with several beneath the directory, the
+   server serves the closest alone and names the others): Codex expands no `${…}` variable in a server's command line,
+   so the plugin names no project path. Paid: export `LINEWARD_LICENSE_KEY` in the shell before starting Codex, or the
+   server offers no tool: it answers every tool method, the tool list included, with an error naming that variable, and
+   its instructions name it. Codex hands a stdio server only the variables its `env_vars` names; the plugin's names this
+   one. How the server reads the key: [install.md § Licence key](install.md#licence-key).
 2. **Skills** — listed as `lineward:edit-a-model`, `lineward:rename-a-column`, `lineward:fix-project-health`,
    `lineward:answer-lineage-questions`, `lineward:set-up-a-ci-check` and `lineward:tune-settings`. In Codex a skill is
    best invoked by name: `$lineward:answer-lineage-questions` in the prompt, for example.

@@ -1,10 +1,26 @@
 {
   "name": "lineward",
   "displayName": "Lineward for dbt",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Offline static analysis of dbt projects targeting Snowflake: diagnostics injected after every edit in an agent with an LSP client, model context, blast radius and lineage tools, and the workflow skills that use them. Needs the `lineward` binary on PATH.",
   "author": {
     "name": "Lineward"
   },
-  "keywords": ["dbt", "snowflake", "sql", "lineage", "diagnostics", "lsp", "mcp"]
+  "homepage": "https://lineward.dev/agents",
+  "repository": "https://github.com/Lineward/lineward",
+  "license": "Apache-2.0",
+  "privacyPolicyUrl": "https://lineward.dev/legal/privacy",
+  "termsOfServiceUrl": "https://lineward.dev/legal/terms",
+  "keywords": ["dbt", "snowflake", "sql", "lineage", "diagnostics", "lsp", "mcp"],
+  "network": {
+    "hosts": []
+  },
+  "userConfig": {
+    "license_key": {
+      "type": "string",
+      "title": "Lineward licence key",
+      "description": "Optional. A Pro or Team key: the MCP tools need one, the language server's diagnostics do not.",
+      "sensitive": true
+    }
+  }
 }

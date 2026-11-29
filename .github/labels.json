@@ -353,5 +353,10 @@
     "name": "LW056",
     "color": "5319e7",
     "description": "The diagnostic LW056"
+  },
+  {
+    "name": "LW057",
+    "color": "5319e7",
+    "description": "The diagnostic LW057"
   }
 ]

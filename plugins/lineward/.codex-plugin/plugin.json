@@ -1,13 +1,13 @@
 {
   "name": "lineward",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Offline static analysis of dbt projects targeting Snowflake, for Codex: the Lineward MCP tools (model context, blast radius, column lineage, project diagnostics) and the workflow skills that use them. Needs the `lineward` binary on PATH, and the tools a key in LINEWARD_LICENSE_KEY.",
   "author": {
     "name": "Lineward"
   },
   "keywords": ["dbt", "snowflake", "sql", "lineage", "diagnostics", "lsp", "mcp"],
   "skills": "./skills/",
-  "mcpServers": "./.mcp.json",
+  "mcpServers": "./.codex-plugin/mcp.json",
   "interface": {
     "displayName": "Lineward for dbt",
     "shortDescription": "Offline static analysis of dbt projects on Snowflake",
