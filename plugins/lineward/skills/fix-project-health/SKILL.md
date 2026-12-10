@@ -25,15 +25,18 @@ the table lists every finding as `file:line | code | severity | message`. Errors
 | LW008 | Column missing from `GROUP BY` | Add it to `GROUP BY` or aggregate it |
 | LW009 | Wrong argument count for a Snowflake function | Fix the call |
 | LW010 | A column the referenced model does not output (`Column 'X' not found in model 'Y'`) | Read `Y`'s columns in the upstream schemas of `lineward context <the model reported>` and use the name `Y` outputs; add the column upstream only if the user asks |
-| LW011 | Model has no downstream consumers | Ask before deleting: it may be a mart consumed outside dbt |
+| LW011 | Model has no downstream consumers | Ask before deleting: it may be read outside dbt; if so, add its directory to `[diagnostics.unusedModels] ignorePaths` in `lineward.toml` (`["staging/legacy"]`, from the model path) |
 | LW012 | Model has no description | Write one in `schema.yml`; `lineward scaffold <model>` gives the entry |
 | LW013 | Model has no tests | Add `unique` / `not_null` on the key column in `schema.yml` |
 | LW014 | Column documented but not in the SQL | Remove the stale entry, or the column was renamed — see the rename-a-column skill |
 | LW015 / LW024 | Column in the SQL but undocumented | Add it to `schema.yml`; `lineward scaffold <model>` lists every column with its type |
-| LW020 / LW021 | A CSV fixture's header and the model's YAML disagree: a column in the fixture the YAML does not declare, or the reverse | Make the header of `samples/<model>.csv` or `expects/<model>.csv` under the project's test paths or `tests/` match the model's documented columns, once LW014, LW015 and LW024 have made those its output, adding or dropping that column's cell in every row |
+| LW020 / LW021 | A CSV fixture's header and the model's YAML disagree: a column in the fixture the YAML does not declare, or the reverse | Make the header of the model's fixture, `<model>.csv` in a sample or expect folder of `[diagnostics.fixtures]` (the file the finding is on), match the model's documented columns, once LW014, LW015 and LW024 have made those its output, adding or dropping that column's cell in every row |
 | LW028 | Hard-coded `schema.table` reference | Replace with `{{ ref() }}` or `{{ source() }}` |
 | LW031 | `lineward.toml` and `.vscode/settings.json` disagree on a setting | Edit neither file in this pass: name the key and its two values, say that `lineward.toml`'s applies, and propose the alignment as the tune-settings skill does, applying it only when the user says so |
 | LW057 | A model has a second fixture of one kind, which is not read | Ask which to keep before deleting either; the message names the one read |
+| LW058 | A `{{ doc('name') }}` in a description names a docs block no `.md` file under the docs paths defines | Correct the name when the message names a block that exists (another case, another package); else write the `{% docs name %}…{% enddocs %}` block in a `.md` file under the paths the message names, or ask before replacing the call with plain text |
+| LW059 | A docs block is defined twice; the finding is on the later block, in its `.md` file | Ask which text to keep, then rename or remove the other block; the message names the file and line of the block every surface shows |
+| LW060 | A docs file dbt's lexer refuses: an unclosed or nested `{% docs %}` block, an unclosed `{{`, `{#` or tag, a stray `{% endif %}`; the finding is on the construct, in its `.md` file | Close or fix the construct the message names, then check again: one finding shows per file, and a `doc()` naming a block declared after it is reported by LW058 only once the file reads |
 
 For any other code, the message says what is wrong; `file:line` says where.
 

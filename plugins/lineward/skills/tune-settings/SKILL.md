@@ -43,6 +43,11 @@ the same report to a script.) It changes nothing. It prints four sections:
 | `disabled_map_no_effect` | An entry of `[diagnostics.disabledNodes.severity]` changes nothing: the severity map sets that code `off` (off is final), the code never reaches a disabled model, or the profile already gives that level | Remove the entry; to see a code on disabled models, give it a level in `[diagnostics.severity]` instead of `off` |
 | `disabled_map_raises` | A disabled model reports a code more severely than an enabled one | Lower it, unless that is the intent |
 | `column_docs_unmatched` | A `columnDocs` pattern matches no model file or no output column | Correct the pattern or remove it |
+| `unused_models_unmatched` | A pattern you set in `[diagnostics.unusedModels]` covers no model file | Write it from the model path (`staging/legacy`, not `models/staging/legacy`), as the correction says, or remove it |
+| `fixture_folder_missing` | A folder you set in `[diagnostics.fixtures]` names no directory of the project, however `{seed-path}` and `{test-path}` expand | Create the folder, or correct the entry, a path from the project root or a placeholder followed by `/` and a folder, or remove it |
+| `missing_fixtures_unmatched` | A pattern you set in `[diagnostics.missingFixtures] ignorePaths` covers no model file | Write it from the model path (`**/*__purge.sql`, not `models/**/*__purge.sql`), as the correction says, or remove it |
+| `added_columns_refused` | A model's value under a key of `[analysis] addedColumnsMetaKeys` is no list of column names, does not evaluate offline, or the model is ephemeral | Write the value as a list of unquoted column names (`default_columns: [type_sk]`), as the message says |
+| `added_columns_unmatched` | A key of `[analysis] addedColumnsMetaKeys` that no model's `meta` holds | Correct the key, compared as written, case included, or remove it |
 | `settings_drift` | `lineward.toml` and `.vscode/settings.json` set one key to two values (LW031) | Align them: `lineward.toml`'s value applies on every surface |
 
 ## Rules

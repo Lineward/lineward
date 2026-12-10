@@ -6,6 +6,63 @@ release's page under [Releases](https://github.com/Lineward/lineward/releases). 
 lineage export's format or facet versions, the issues it closes as `Lineward/lineward#<number>`, and the author of
 each pull request ported to it, by their GitHub name ([`CONTRIBUTING.md`](CONTRIBUTING.md)).
 
+## 0.1.3
+
+Docs blocks are read as dbt™ reads them, three new diagnostics, six settings for what was built in, and a round of false
+positives removed.
+
+- **Docs blocks:** a description's `{{ doc('name') }}` is resolved to its `{% docs %}` block, for the hover,
+  completion, the lineage view, the export and the MCP tools. The hover shows the call as written, the block's file
+  and line, then its text; go to definition on a `doc()` call opens the block; `scaffold` writes the call and the
+  text under it as comments. Two new diagnostics: LW058 reports a `doc()` call that no block answers, and says where
+  blocks were looked for; LW059 reports a block defined twice, in its Markdown file. Both are errors where dbt™ 1.x
+  fails the parse, warnings in a project read as dbt™ 2.x. A Markdown file that defines no block costs one read, and
+  its change reloads nothing. A third, LW060, reports a docs file dbt™ cannot read, on the construct its lexer
+  refuses: a `{% docs %}` block never closed or nested, a stray `{% endif %}`, a `{{` or `{#` left open, in a code
+  fence or a heading id too, as in dbt™; an error on dbt™ 1.x, a warning on 2.x. A block's `{# #}` comments and
+  `{% raw %}` tags are read as dbt™ renders them, and a package's node searches its own package after the project.
+- **Macros:** a macro's hover, its completion and the catalogue show the description and the arguments of its
+  `macros:` entry in a properties file, then its doc comment.
+- **Columns a materialization adds:** `lineward.analysis.addedColumnsMetaKeys` names the `meta` keys whose value lists
+  columns added outside a model's SELECT, such as `meta: {default_columns: [type_sk]}`; those columns then count as
+  the model's, so LW010 and LW014 stop reporting them.
+- **LW011, unused model:** its scope is two settings, `lineward.diagnostics.unusedModels.paths`, whose default is the
+  former rule (`**/staging`, `**/intermediate`, `**/stg_*.sql`, `**/int_*.sql`, `**/base_*.sql`), and
+  `…unusedModels.ignorePaths`.
+- **Test fixtures:** `lineward.diagnostics.fixtures.sampleFolders` and `…expectFolders` list the folders read, by
+  default `<seed path>/samples` and `<seed path>/expect`, then the folders 0.1.2 read;
+  `lineward.diagnostics.missingFixtures.ignorePaths`, `**/*__purge.sql` by default, names the models LW022 and LW023
+  never report.
+- **Sources:** LW041 also reports a `source()` whose table is disabled, as dbt™ fails there. A source table an
+  installed package declares starts a blast radius or a trace, where the tools answered `model_not_found`; renaming
+  one is refused, since `dbt deps` rewrites the file that declares it.
+- **Settings:** a list whose every entry is invalid keeps the value below it, the default or the editor's, in place
+  of an empty list that widened or dropped a check; `lineward settings` no longer reports a shipped default pattern
+  that matches nothing. In a workspace of several projects every setting comes from the primary project.
+- **LW022 and LW023:** when the folder they name lies under a seed path whose seeds are enabled, the message adds
+  that dbt™ reads the CSV as a seed of the model's name and gives the `dbt_project.yml` entry that disables it.
+- **LW043 says why a render is incomplete:** the macro that failed with its error, the name that is not defined, or
+  the macro that calls the warehouse, on the model's own call, with the way down to the macro and line as related
+  places in the editor, in `lineward check` (a `related` key in JSON, `relatedLocations` in SARIF) and for the MCP
+  tools. LW007 no longer reports a syntax error where such a call stands for a query.
+- **False positives removed:** a macro that appends to a `namespace()` list renders, where its model got LW007; a
+  `source()` an installed package declares resolves, where it got LW019; a path read through a cast of the same
+  column to OBJECT or VARIANT is no LW049; LW055 reports a CTE only when every reader filters it, and its advice fits
+  a self join.
+- **Files:** an extension matches in any case, as dbt™ matches it (`Orders.SQL`, `Data.CSV`, `schema.YML`), and a file
+  whose name starts with `.`, `#` or `~` is read by no kind, as dbt™ reads none.
+- **Colours:** inside a Jinja tag Lineward colours the name of each call and leaves the rest to the grammar, its own
+  or another extension's; its own grammar now scopes filters, operators, numbers and Jinja inside SQL strings.
+- **Hover tables:** aligned headers, spaced columns, no column that is empty on every row.
+- **Security updates:** `serde_json`, which reads every JSON message and file, moves to 1.0.157, after three
+  advisories (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659); one of them let a crafted JSON text overflow
+  the stack of the program reading it. `curve25519-dalek`, which checks a licence key's signature, moves to 5.1.0,
+  after RUSTSEC-2026-0620, whose fault is in an AVX-512 code path that no released binary was built with. `serde` and
+  `pin-project-lite` leave versions their authors withdrew.
+- **SBOMs:** each one names Lineward's own code under the licence `LicenseRef-Lineward-EULA`, with the address of the
+  licence, where the binaries' SBOMs said `Unknown` and embedded the whole text; and none holds a path of the machine
+  that built the release.
+
 ## 0.1.2
 
 More of a project is checked without opening a file, a new diagnostic for the test fixtures, the licence's seat count,

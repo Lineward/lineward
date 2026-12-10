@@ -46,7 +46,7 @@ Sort every hit into one of these rows before editing anything:
 | The model that defines the column | Its SELECT: `<column> AS <new>` when it reads the column from a source or an upstream model, the new name where it computes it |
 | Each downstream model that reads it | Every reference: select list, joins, filters, `group by`, window clauses. A model that passes the column through renames its own output too, unless the user wants that model's columns kept (then `<new> AS <column>`) |
 | Schema and properties YAML | The `- name:` entry of the column under every model whose output changed, and the tests that name it (`relationships` `field:`) |
-| Unit-test fixtures | The header of `samples/<model>.csv` and `expects/<model>.csv` under each test path and `tests/`, and the row keys of a `unit_tests:` block's `given` and `expect`, for every model whose columns changed |
+| Unit-test fixtures | The header of `<model>.csv` in each sample and expect folder of `[diagnostics.fixtures]` (by default the seed path's `samples/` and `expect/`, then each test path's and `tests/`'s `samples/` and `expects/`), and the row keys of a `unit_tests:` block's `given` and `expect`, for every model whose columns changed |
 | Seeds | Only when the column comes from the seed: its CSV header and its entry in the seeds' YAML. A seed with a column of the same name is another table |
 | Docs blocks | A `{% docs %}` block may keep its name; renaming it renames every `doc()` call to it |
 | Sources | Nothing: a `sources:` entry describes the raw table, whose column keeps its name |

@@ -37,6 +37,11 @@ downloaded is the one it lists.
 | `lineward-vsix-npm.cdx.json` | The npm packages every .vsix bundles beside the binary |
 | `lineward-vendored.cdx.json` | The third-party source text compiled into every binary |
 
+In each SBOM, Lineward's own code (the product it describes, and in a binary's SBOM the Lineward crates and the
+binary's own targets) is supplied by Lineward under the licence `LicenseRef-Lineward-EULA`, the
+[End User License Agreement](https://lineward.dev/legal/eula), whose address is its `license` external reference. Its
+`bom-ref` starts with `lineward:` and names no path of the machine that built it.
+
 Each SBOM is signed on its own, so it can be checked where it is ingested:
 
 ```bash

@@ -18,7 +18,7 @@ body:
     attributes:
       label: Version
       description: The output of `lineward --version`, and the extension's version when the problem is in the editor.
-      placeholder: lineward 0.1.2; extension 0.1.2
+      placeholder: lineward 0.1.3; extension 0.1.3
     validations:
       required: true
   - type: dropdown

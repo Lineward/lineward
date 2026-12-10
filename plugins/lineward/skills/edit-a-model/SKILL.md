@@ -39,9 +39,10 @@ the Lineward MCP server — use one or the other, never both for the same questi
 
 - If the model is new or gained columns, document them in the YAML file that describes the model, whatever its name
   (`git grep -n "name: <model>$" -- '*.yml' '*.yaml'` finds it); `lineward scaffold <model>` prints a complete entry
-  inferred from the SQL. If `expects/<model>.csv` (or `samples/<model>.csv`) exists under a test path of
-  `dbt_project.yml`, or else `tests/`, add the new column to its header and a value to every row: the check
-  reports LW021 until you do.
+  inferred from the SQL. If the model has an expect or sample fixture, `<model>.csv` in a folder of
+  `[diagnostics.fixtures]` (by default the seed path's `expect/` or `samples/`, a test path's or `tests/`'s
+  `expects/` or `samples/`; `lineward settings` lists them), add the new column to its header and a value to every
+  row: the check reports LW021 until you do.
 
 ## After the edit
 
