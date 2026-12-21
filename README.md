@@ -8,6 +8,8 @@ binary's version.
 
 ## Install
 
+Use version 0.1.4 or later of the extension and of the binary: earlier releases are no longer supported.
+
 - **The VS Code extension**, from the VS Code Marketplace:
   <https://marketplace.visualstudio.com/items?itemName=lineward.lineward-for-dbt>.
 - **The `lineward` binary**, from this repository's [Releases](https://github.com/Lineward/lineward/releases): the
@@ -74,10 +76,10 @@ The website holds the documentation; this repository links it.
   a third-party reading that Lineward neither commissions nor controls, and not an audit
 - [ReversingLabs Spectra Assure Community's analysis of its VS Code Marketplace package](https://secure.software/vscode/packages/lineward/lineward-for-dbt):
   a third-party reading too, on the same terms
-- [![Line coverage: 96 %][coverage-badge]][coverage] The share of the analysis engine's lines that its own test suite
+- [![Line coverage: 97 %][coverage-badge]][coverage] The share of the analysis engine's lines that its own test suite
   runs, measured again whenever the engine changes: Lineward's own figure, not a third party's
 
-[coverage-badge]: https://img.shields.io/badge/line%20coverage-96%25-brightgreen
+[coverage-badge]: https://img.shields.io/badge/line%20coverage-97%25-brightgreen
 [coverage]: https://lineward.dev/security
 
 ## Report a problem

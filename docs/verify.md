@@ -10,7 +10,7 @@ a single binary you can carry to an offline machine with the release's files.
 |---|---|
 | `SHA256SUMS` | The SHA-256 of every other asset, SBOMs included |
 | `SHA256SUMS.sigstore.json` | Its signature by the release key |
-| `*.cdx.json` | The SBOMs, in CycloneDX 1.5 (below) |
+| `*.cdx.json` | The SBOMs, in CycloneDX 1.6 (below) |
 | `<SBOM>.sigstore.json` | Each SBOM's signature by the release key |
 | `<asset>.provenance.sigstore.json` | Each asset's build provenance (SLSA 1.0), signed by the release key |
 | `trusted_root.json` | Sigstore's trust root as it stood when the release was signed; every bundle verifies against it |
@@ -37,8 +37,9 @@ downloaded is the one it lists.
 | `lineward-vsix-npm.cdx.json` | The npm packages every .vsix bundles beside the binary |
 | `lineward-vendored.cdx.json` | The third-party source text compiled into every binary |
 
-In each SBOM, Lineward's own code (the product it describes, and in a binary's SBOM the Lineward crates and the
-binary's own targets) is supplied by Lineward under the licence `LicenseRef-Lineward-EULA`, the
+Lineward made each SBOM (its `metadata.manufacturer`). In each SBOM, Lineward's own code (the product it describes, and
+in a binary's SBOM the Lineward crates and the binary's own targets) is supplied and made by Lineward (its `supplier`
+and `manufacturer`) under the licence `LicenseRef-Lineward-EULA`, the
 [End User License Agreement](https://lineward.dev/legal/eula), whose address is its `license` external reference. Its
 `bom-ref` starts with `lineward:` and names no path of the machine that built it.
 

@@ -6,6 +6,58 @@ release's page under [Releases](https://github.com/Lineward/lineward/releases). 
 lineage export's format or facet versions, the issues it closes as `Lineward/lineward#<number>`, and the author of
 each pull request ported to it, by their GitHub name ([`CONTRIBUTING.md`](CONTRIBUTING.md)).
 
+## 0.1.4
+
+A calmer first run, a settings report that says what it counts, and fixes to how templates are rendered offline and to
+the column mapping.
+
+- **A project where `dbt deps` has not run gets one finding, not hundreds:** the new LW061 reports each package that
+  `packages.yml` or `dependencies.yml` declares and that is not installed, on the line that declares it. Until it is
+  installed, the findings the package could answer (an unknown `ref()`, `source()`, macro or `doc()`, an unused or
+  untested model) are not reported, where each was an error of its own. An error on dbt™ 1.x and 2.x alike, as dbt™ 1.x
+  refuses such a project and nothing a package touches can be judged until it is installed. Installing the package
+  reloads the project.
+- **`lineward settings`:** the total of findings now comes split by level and by code (`diagnostics_by_level` and
+  `diagnostics_by_code` in JSON), with a
+  sentence saying it counts every level, hints included, where `lineward check` prints warnings and errors by
+  default. Its advice on undocumented columns is read from your project: it names your own directories, keeps the marts
+  layer where you have one, tells which list fits and how many findings it removes.
+- **Share your settings with your team:** the new command **Write Editor Settings to lineward.toml** (Command Palette,
+  or the Lineward menu of the status bar) writes the settings in force in your editor into the project's
+  `lineward.toml`, after a preview. An existing file keeps its comments and its values; only missing settings are
+  added. `lineward settings --format toml` prints the same text in a terminal, and the `tune-settings` skill tells a
+  coding agent to print it and propose its difference to you.
+- **New setting `lineward.diagnostics.columnDocs.ignorePaths`** (`[diagnostics.columnDocs] ignorePaths` in
+  `lineward.toml`): model files LW015 and LW024 leave out, for a team that documents everything but a few
+  directories.
+- **Collecting findings without a licence:** the language server now gives the findings of many documents opened in
+  a short time a few at a time, and its commands that list a project's findings answer those already shown. Editing
+  a document or hovering over it brings its findings back, a few documents a minute, and a licence lifts the limit.
+  Nothing changes for a person working in the extension; in another editor, Lineward may ask once per session
+  whether you are working in it.
+- **The language server's free use, stated in the help:** `lineward --help` and each refusal of a paid command now say
+  that the language server is free for a person working in an editor or in an interactive session with a coding
+  agent, and that driving it from a script is unattended use, which needs a licence; they end with where a
+  licence is obtained.
+- **Query results in a template** (`run_query`): a column or a row you set to a variable keeps its name and its
+  methods; a table, its columns, a column and a row each have a length, so `| length` renders on each as in dbt™; and
+  `get(key, default)` reads by name, as agate's does. Asking a result's column for its name by position no longer
+  lets Lineward claim an output column it cannot know: the model's columns stay unproven until the warehouse answers.
+- **`modules.re`:** a match's `groups()`, `group(a, b)` and `span()` are tuples and print as Python prints them, a
+  group that took no part has the span `(-1, -1)`, and positions count characters, where they were one too far after
+  an accented letter. `findall` with several groups gives tuples, `split` keeps what its groups capture, and a
+  negative `maxsplit` or `count` acts on no match.
+- **`strftime`:** `%-e` writes the day without its padding space, and `%-f`, `%-z` and `%-Z` write what Python writes.
+  A tuple printed into SQL escapes the no-break space, the soft hyphen and the control characters as Python does.
+- **Column mapping:** a `NATURAL JOIN` whose side holds an unaliased expression Lineward could not render now says the
+  join's columns are unknown (`dataset_unknown`), where it gave a mapping with the keys left out.
+- **Wildcards over a table named in SQL:** `select * from raw.customers` (a table no model, source or seed declares)
+  now says its columns are unknown (`incomplete_relation`) where the mapping read as complete with no column, and
+  `r.*` over such a table no longer borrows the columns of the `ref()` joined to it, which also removes false LW015 and
+  LW024 findings. `export-lineage --strict` now reports such a model.
+- **SBOMs:** each is now CycloneDX 1.6, and names Lineward as the manufacturer of the SBOM and of its own code
+  ([verify](https://github.com/Lineward/lineward/blob/main/docs/verify.md)).
+
 ## 0.1.3
 
 Docs blocks are read as dbt™ reads them, three new diagnostics, six settings for what was built in, and a round of false

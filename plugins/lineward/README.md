@@ -11,7 +11,7 @@ edits, the project's graph through MCP tools, and six skills that use them.
 
 ## What it runs
 
-The plugin runs one program, the `lineward` binary found on your `PATH`, in two roles:
+The plugin runs one program, the `lineward` binary found on your `PATH`, version 0.1.4 or later, in two roles:
 
 - **A language server** for `.sql`, `.yml` and `.yaml` files. Claude Code starts it at the first edit of one of those
   files and adds its diagnostics to the agent's context with a later tool result.

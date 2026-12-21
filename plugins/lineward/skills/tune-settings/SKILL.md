@@ -30,6 +30,10 @@ the same report to a script.) It changes nothing. It prints four sections:
    a team may want the findings it would hide.
 3. Propose the edit as a diff of the file: `lineward.toml` for what the whole team and CI share,
    `.vscode/settings.json` only for one person's editor.
+   To share the editor's own settings with the team, `lineward settings --format toml` prints on stdout the
+   `lineward.toml` that carries them, the file's own lines kept and lines only added, and writes nothing: propose its
+   difference from the file as that diff, never redirect it onto `lineward.toml` itself, and relay to the user what it
+   prints on stderr, each setting it does not take as the editor holds it, and why.
 4. **Apply nothing until the user says so.** A settings change switches findings off for everyone
    who reads the file. When they agree, make that one edit, then run `lineward settings` again to
    show the finding gone, and `lineward check --severity info` for what the project now reports.

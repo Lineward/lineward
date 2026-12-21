@@ -35,8 +35,8 @@ Another CI: fetch the base branch with its history before the script (`git fetch
 repository's hook manager) runs the same `bash ci/lineward-check.sh`, and needs the key in the shell too.
 
 A project that declares packages needs them installed before the check (`dbt deps`, or a cached `dbt_packages/`):
-without them every changed model that refs a package's model reports LW001, an error, and on dbt 2.x one that calls
-a package's macro reports LW027, an error too.
+without them the check reports one LW061 per package not installed, an error on dbt 1.x and 2.x alike, and holds back
+every finding the package could answer, so it judges nothing a package touches until `dbt deps` has run.
 
 ## Annotations on the pull request
 
