@@ -23,6 +23,11 @@ the same report to a script.) It changes nothing. It prints four sections:
 | Findings | Settings that do not apply as written, have no effect or disagree, each with its correction |
 | Suggestions | A few changes counted from the project's own findings, each with its count |
 
+A `- required_docs: …` line above the tables counts the model files the project configures `required_docs: false`, for
+the package `dbt_meta_testing`: LW012, LW015 and LW024 are not reported on them, whatever `columnDocs` and the severity
+maps say. It is no finding. Only `[diagnostics] followRequiredDocs = false` brings the three codes back there: propose
+it only to a team that wants those models judged too.
+
 ## Explain, then propose
 
 1. Explain each finding in a sentence the user can act on, and what its correction changes.

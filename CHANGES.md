@@ -6,6 +6,51 @@ release's page under [Releases](https://github.com/Lineward/lineward/releases). 
 lineage export's format or facet versions, the issues it closes as `Lineward/lineward#<number>`, and the author of
 each pull request ported to it, by their GitHub name ([`CONTRIBUTING.md`](CONTRIBUTING.md)).
 
+## 0.1.5
+
+Fewer false findings on projects that read samples outside production, directed joins read, and fixes in the editor.
+
+- **Sources and models read in production only are no longer reported unused elsewhere:** when a macro or a template
+  chooses between two relations by `target`, `var`, `env_var` or `flags` (a `mockable_source()` macro that reads a
+  sample seed under `local`), LW011, LW013, LW022, LW023, LW029 and LW042 count both sides, so the choice no longer
+  makes their findings differ between your machine and CI. A node that only some environments enable still can. Lineage
+  keeps showing the active target's side.
+- **Calls a macro makes without printing them count:** a `ref()` or a `source()` kept in a `{% set %}` or read by
+  `run_query` alone is a dependency, as in dbt™, in the lineage graph and in the unused checks.
+- **Prefixed fixture names:** `sample_<model>` in a sample folder and `expect_<model>` in an expect folder are the
+  model's fixtures, as `<model>` is. The unprefixed file wins when both exist, and LW057 names the other.
+- **Sample seeds read in a source's place are checked against that source:** a seed of a sample folder that a model
+  reads is its sample whatever its name, and LW021 reports each column the source declares that the seed lacks. It is
+  not compared with the columns of the model that reads it, and the skills that change a fixture's header tell a coding
+  agent to leave such a seed the source's columns.
+- **Macros that query a seed keep their models checked more often:** a `run_query` over a seed is now read from its CSV
+  file when it uses `trim`, `upper`, `lower` or `coalesce(column, 'text')`, filters on an alias, sorts by a column it
+  does not select, or has a `limit` after an `order by`. Such a model was reported LW043, its SQL checks skipped. The
+  file is read only where it holds what `dbt seed` loads: LW043 may come back on a model whose macro queries a seed with
+  a `pre-hook` or a `post-hook`, a column whose YAML `data_type` is not what its values load as, or a lower-case name
+  under `quote_columns: true`.
+- **Seed columns have the types dbt™ gives them:** `10%`, `$5` and `1,000` are numbers, and a column with no value is an
+  `INTEGER`.
+- **New setting `lineward.diagnostics.followRequiredDocs`** (`[diagnostics] followRequiredDocs` in `lineward.toml`), on
+  by default: a model for which the package `dbt_meta_testing` is told `required_docs: false` gets no LW012, LW015 or
+  LW024, and `lineward settings` says how many are left out.
+- **`enabled: no` or `off` disables a node**, as `enabled: false` does, and `yes` or `on` enables it.
+- **Directed joins are read:** `INNER DIRECTED JOIN` and the other directed forms, with `FIRST(alias)` or `LAST(alias)`
+  after their condition, are no longer reported as a syntax error (LW007), and **Format Document** starts a line at
+  each.
+- **A large lineage graph offers the way out:** above it, a button focuses on the model you selected, and on a focused
+  graph the new **Whole project** button brings the rest back with your model still selected. The page no longer speaks
+  of a "Focus Mode", which nothing on it was named.
+- **In the editor:** settings sent just after start-up are no longer lost in a project with a `lineward.toml`; opening
+  or editing a file no longer waits behind the first pass over the project; **Write Editor
+  Settings to lineward.toml** says so when the preview closed with nothing written, with a button to show it again;
+  the lineage graph is fitted again when its panel changes size, unless you moved or zoomed it.
+
+`lineward check` can report more than before: LW020 and LW021 on a file named `sample_<model>` or `expect_<model>`,
+which was not read before, LW021 on a sample seed, LW057 on a fixture held twice, LW041 on a reference to a node that
+`enabled: no` or `off` disables, and the SQL checks of a model that a directed join (LW007) or a query over a seed
+(LW043) kept from them. It reports less elsewhere: read its first run before raising a threshold.
+
 ## 0.1.4
 
 A calmer first run, a settings report that says what it counts, and fixes to how templates are rendered offline and to
